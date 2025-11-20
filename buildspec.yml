@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing dependencies..."   # nothing extra for a static site
+
+  build:
+    commands:
+      - echo "Building website..."
+      - mkdir -p output
+      - cp index.html output/
+      - cp style.css output/
+      - cp script.js output/
+      - cp -r images output/ || true
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: output
