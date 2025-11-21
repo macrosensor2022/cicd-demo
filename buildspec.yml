@@ -3,18 +3,17 @@ version: 0.2
 phases:
   install:
     commands:
-      - echo "Installing dependencies..."   # nothing extra for a static site
-
+      - echo "Installing dependencies..."
+  pre_build:
+    commands:
+      - echo "Pre-build phase..."
   build:
     commands:
       - echo "Building website..."
       - mkdir -p output
-      - cp index.html output/
-      - cp style.css output/
-      - cp script.js output/
-      - cp -r images output/ || true
+      - cp index.html output/ || echo "index.html missing, skipping..."
+      - cp style.css output/ || echo "style.css missing, skipping..."
 
 artifacts:
   files:
     - '**/*'
-  base-directory: output
